@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول العملاء</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><h1>🎙️ جدول العملاء الصوتي</h1>
+<div class="card">
+  <div class="row" style="margin-top:0"><select id="sheet" class="btn" style="flex:1"></select><button class="btn" id="snew">➕ كشف جديد</button></div>
+  <div class="row"><input id="sname" placeholder="اسم الكشف" style="flex:1;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit"><button class="btn" id="sdel">🗑 حذف الكشف</button></div>
+</div>
+
+<div class="card">
+  <div class="mic"><button id="mic" aria-label="ميكروفون">🎙️</button><div id="live">اضغط الميكروفون وتكلّم، واختر الحقل المطلوب</div></div>
+  <div class="grid">
+    <input id="f_c1" class="s1" placeholder="كود (حتى 4)" inputmode="text" autocomplete="off">
+    <input id="f_c2" class="s2" placeholder="كود (حتى 8 أرقام)" inputmode="text" autocomplete="off">
+    <input id="f_name" class="s3" placeholder="اسم العميل">
+    <input id="f_rem" class="s1" placeholder="المتبقي">
+    <input id="f_date" class="s2" placeholder="تاريخ الحكم (يوم/شهر/سنة)">
+    <input id="f_note" class="s3" placeholder="ملاحظات">
+  </div>
+  <div class="row">
+    <label class="ck"><input type="checkbox" id="auto" checked> الانتقال التلقائي بين الخانات</label>
+    <label class="ck"><input type="checkbox" id="autoadd" checked> إضافة الصف تلقائيًا بعد الملاحظات</label>
+  </div>
+  <div class="row"><button class="btn pri" id="add" style="flex:1">➕ إضافة للجدول</button><button class="btn" id="clr">مسح الحقول</button></div>
+</div>
+
+<div class="row" style="margin:0 0 10px">
+  <input id="q" placeholder="🔍 بحث في الجدول">
+  <select id="sort" class="btn">
+    <option value="asc">الحكم: الأقدم ← الأحدث</option>
+    <option value="desc">الحكم: الأحدث ← الأقدم</option>
+    <option value="in">حسب الإدخال</option>
+  </select>
+</div>
+
+<div class="wrap">
+<table>
+<thead><tr><th rowspan="2">رقم</th><th colspan="2">كود العميل</th><th rowspan="2">اسم العميل</th><th rowspan="2">المتبقي</th><th rowspan="2">تاريخ الحكم الغيابي</th><th rowspan="2">ملاحظات</th><th rowspan="2"></th></tr><tr><th>صغير</th><th>كبير</th></tr></thead>
+<tbody id="tb"></tbody>
+<tfoot><tr><th colspan="4">إجمالي المتبقي</th><th id="tot">0</th><th colspan="3"></th></tr></tfoot>
+</table>
+</div>
+<div id="cnt"></div>
+
+<div class="card">
+  <div class="row" style="margin-top:0">
+    <button class="btn pri" id="bword">⬇️ Word</button>
+    <button class="btn pri" id="bpdf">⬇️ PDF</button>
+    <button class="btn" id="bwa">📲 واتساب</button>
+    <button class="btn" id="bmail">✉️ إيميل</button>
+  </div>
+  <div style="font-size:12px;opacity:.7;margin-top:8px">لو زر الميكروفون ما اشتغلش: اضغط على أي حقل واستخدم ميكروفون كيبورد الموبايل 🎤، أو افتح الرابط في Chrome. يمكنك الضغط على أي خانة في الجدول لتعديلها. الواتساب والإيميل يرسلان ملف PDF.</div>
+</div>
+<div id="toast"></div>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
